@@ -5,7 +5,7 @@ export const en: SiteContent = {
     title:
       "Rami Al-Dhaifani | Senior Software Quality Assurance Engineer | QA Lead | Test Manager",
     description:
-      "Senior Software Quality Assurance Engineer with over 10 years of experience in web, mobile, enterprise, ERP, SaaS, eCommerce, and AI-driven applications. QA consulting, test automation, and hire-me opportunities.",
+      "Rami Al-Dhaifani is a QA & SQA Engineer specializing in software testing, test automation, API testing, AI testing, Selenium, Playwright, and quality assurance.",
   },
   nav: [
     { label: "Services", href: "/#services" },
