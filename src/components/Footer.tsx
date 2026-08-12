@@ -8,7 +8,7 @@ export function Footer() {
   const { content } = useLanguage();
 
   return (
-    <footer className="relative border-t border-slate-200/80 bg-white py-12 dark:border-slate-700/80">
+    <footer className="relative border-t border-slate-200/80 bg-white py-12 dark:border-slate-700/80 dark:bg-slate-900">
       <div
         className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"
         aria-hidden="true"

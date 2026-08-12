@@ -84,7 +84,7 @@ export interface SiteContent {
   retainer: {
     title: string;
     subtitle: string;
-    subscribe: string;
+    getStarted: string;
     bestValue: string;
     packages: RetainerPackage[];
   };
@@ -142,6 +142,8 @@ export interface SiteContent {
     edit: string;
     sendSuccess: string;
     sendSuccessTitle: string;
+    gmailBlocked: string;
+    openGmail: string;
     whatsapp: string;
     directContact: string;
     location: string;
@@ -172,6 +174,8 @@ export interface SiteContent {
     edit: string;
     successTitle: string;
     successMessage: string;
+    gmailBlocked: string;
+    openGmail: string;
     backHome: string;
   };
   splash: {

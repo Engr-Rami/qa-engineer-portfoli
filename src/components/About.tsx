@@ -29,7 +29,7 @@ export function About() {
                 key={`${item.company}-${item.period}`}
                 className="premium-card relative p-6 md:ms-12"
               >
-                <span className="absolute -start-12 top-8 hidden h-4 w-4 rounded-full border-4 border-white bg-gradient-to-br from-cyan-500 to-violet-500 shadow-md shadow-cyan-500/30 md:block" />
+                <span className="absolute -start-12 top-8 hidden h-4 w-4 rounded-full border-4 border-white bg-gradient-to-br from-cyan-500 to-violet-500 shadow-md shadow-cyan-500/30 dark:border-slate-900 md:block" />
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <h4 className="font-display text-lg font-semibold text-slate-900">

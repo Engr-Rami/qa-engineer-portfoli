@@ -48,14 +48,18 @@ export function BookingForm() {
 
   const [step, setStep] = useState<Step>("form");
   const [form, setForm] = useState<BookingFormData>(emptyForm);
+  const [gmailUrl, setGmailUrl] = useState("");
+  const [popupBlocked, setPopupBlocked] = useState(false);
+  const [confirmedPackageName, setConfirmedPackageName] = useState("");
 
   function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setPopupBlocked(false);
     setStep("review");
   }
 
   function handleConfirmSend() {
-    openGmailCompose(
+    const result = openGmailCompose(
       buildBookingEmailSubject(form.fullName, displayPackageName),
       buildBookingEmailBody({
         packageName: displayPackageName,
@@ -66,11 +70,14 @@ export function BookingForm() {
         workMethodology: form.workMethodology,
       }),
     );
+    setGmailUrl(result.url);
+    setPopupBlocked(!result.opened);
+    setConfirmedPackageName(displayPackageName);
     setStep("success");
-    setForm(emptyForm());
   }
 
   function handleEdit() {
+    setPopupBlocked(false);
     setStep("form");
   }
 
@@ -81,11 +88,22 @@ export function BookingForm() {
         <h2 className="font-display mt-4 text-xl font-bold text-slate-900">
           {content.booking.successTitle}
         </h2>
-        <p className="mt-2 text-slate-600">{content.booking.successMessage}</p>
-        {selectedPackage ? (
+        <p className="mt-2 text-slate-600">
+          {popupBlocked
+            ? content.booking.gmailBlocked
+            : content.booking.successMessage}
+        </p>
+        {confirmedPackageName ? (
           <p className="mt-3 text-sm font-medium text-slate-700">
-            {content.booking.selectedPackage}: {selectedPackage.title}
+            {content.booking.selectedPackage}: {confirmedPackageName}
           </p>
+        ) : null}
+        {popupBlocked && gmailUrl ? (
+          <div className="mt-6">
+            <Button href={gmailUrl} external>
+              {content.booking.openGmail}
+            </Button>
+          </div>
         ) : null}
         <div className="mt-6">
           <Button href="/">{content.booking.backHome}</Button>
@@ -297,7 +315,7 @@ export function BookingPageContent() {
   return (
     <>
       <Header />
-      <main className="mesh-bg min-h-[70vh] bg-slate-50/80 py-16">
+      <main className="mesh-bg min-h-[70vh] bg-slate-50/80 py-12 dark:bg-slate-900/80 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 text-center">
             <div className="section-accent mx-auto mb-5" aria-hidden="true" />

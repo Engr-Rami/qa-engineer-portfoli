@@ -19,7 +19,13 @@ function appendSenderFooter(body: string, name: string, phone?: string) {
   ].join("\n");
 }
 
-export function openGmailCompose(
+export type GmailComposeResult = {
+  opened: boolean;
+  url: string;
+};
+
+/** Build Gmail web compose URL — no authuser so the user can pick their account. */
+export function buildGmailComposeUrl(
   subject: string,
   body: string,
   to = SITE.email,
@@ -30,11 +36,28 @@ export function openGmailCompose(
   url.searchParams.set("to", to);
   url.searchParams.set("su", subject);
   url.searchParams.set("body", body);
+  return url.toString();
+}
 
-  const popup = window.open(url.toString(), "_blank", "noopener,noreferrer");
-  if (!popup) {
-    window.location.href = url.toString();
+/**
+ * Open Gmail compose in a new tab/window so the user can choose which Google
+ * account to send from. Falls back to same-tab navigation if popups are blocked.
+ */
+export function openGmailCompose(
+  subject: string,
+  body: string,
+  to = SITE.email,
+): GmailComposeResult {
+  const url = buildGmailComposeUrl(subject, body, to);
+
+  const popup = window.open(url, "_blank");
+  const opened = popup !== null;
+
+  if (!opened) {
+    window.location.assign(url);
   }
+
+  return { opened, url };
 }
 
 export function buildContactEmailSubject(name: string, requestLabel: string) {

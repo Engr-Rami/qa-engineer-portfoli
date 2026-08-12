@@ -67,7 +67,7 @@ export function RetainerPackages() {
                 variant={pkg.highlighted ? "ghost" : "primary"}
                 className="w-full"
               >
-                {content.retainer.subscribe}
+                {content.retainer.getStarted}
               </Button>
             </div>
           </article>

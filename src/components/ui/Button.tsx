@@ -7,6 +7,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   href?: string;
   external?: boolean;
+  download?: string;
 }
 
 const variants: Record<ButtonVariant, string> = {
@@ -25,6 +26,7 @@ export function Button({
   variant = "primary",
   href,
   external,
+  download,
   children,
   onClick,
   ...props
@@ -43,6 +45,7 @@ export function Button({
           className={classes}
           target="_blank"
           rel="noopener noreferrer"
+          download={download}
           onClick={
             onClick as React.MouseEventHandler<HTMLAnchorElement> | undefined
           }

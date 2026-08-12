@@ -27,7 +27,7 @@ export function Hero() {
   const { content } = useLanguage();
 
   return (
-    <section className="relative overflow-hidden bg-white pb-12 pt-16 mesh-bg md:pb-16 md:pt-24">
+    <section className="relative overflow-hidden bg-white pb-12 pt-16 mesh-bg dark:bg-slate-900 md:pb-16 md:pt-24">
       <div
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,_rgb(6_182_212_/_0.12)_0,_transparent_50%)]"
         aria-hidden="true"
@@ -50,7 +50,12 @@ export function Hero() {
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button href="/book">{content.hero.bookConsultation}</Button>
-            <Button href={SITE.cvPath} variant="outline" external>
+            <Button
+              href={SITE.cvPath}
+              variant="outline"
+              external
+              download="Rami_Al-Dhaifani_CV.pdf"
+            >
               {content.hero.downloadCv}
             </Button>
           </div>

@@ -127,7 +127,7 @@ export const en: SiteContent = {
   retainer: {
     title: "Retainer Packages",
     subtitle: "Ongoing QA support for companies that need consistent quality coverage month after month.",
-    subscribe: "Subscribe",
+    getStarted: "Get Started",
     bestValue: "Best value",
     packages: [
       {
@@ -383,12 +383,15 @@ export const en: SiteContent = {
     submit: "Submit",
     reviewTitle: "Review your message",
     reviewSubtitle:
-      "Please confirm the details below. Gmail will open with a prepared message for you to review and send.",
+      "Please confirm the details below. Gmail will open in a new tab with a prepared message. Choose your Gmail account, review the message, then click Send.",
     confirmSend: "Open & Confirm",
     edit: "Edit",
     sendSuccessTitle: "Gmail ready to send",
     sendSuccess:
-      "Gmail should have opened in a new tab with your message prepared. Please review it and click Send to complete your submission.",
+      "Gmail should have opened in a new tab with your message prepared. Choose your Gmail account if prompted, review the message, and click Send to complete your submission.",
+    gmailBlocked:
+      "Your browser blocked the Gmail popup. Use the button below to open Gmail in a new tab, choose your account, review the message, and send.",
+    openGmail: "Open Gmail",
     whatsapp: "Chat on WhatsApp",
     directContact: "Direct contact",
     location: "Location",
@@ -418,12 +421,15 @@ export const en: SiteContent = {
     submit: "Submit Request",
     reviewTitle: "Review your request",
     reviewSubtitle:
-      "Please confirm the details below. Gmail will open with a prepared message for you to review and send.",
+      "Please confirm the details below. Gmail will open in a new tab with a prepared message. Choose your Gmail account, review the message, then click Send.",
     confirmSend: "Open & Confirm",
     edit: "Edit",
     successTitle: "Gmail ready to send",
     successMessage:
-      "Gmail should have opened in a new tab with your request prepared. Please review it and click Send to complete your submission.",
+      "Gmail should have opened in a new tab with your request prepared. Choose your Gmail account if prompted, review the message, and click Send to complete your submission.",
+    gmailBlocked:
+      "Your browser blocked the Gmail popup. Use the button below to open Gmail in a new tab, choose your account, review the message, and send.",
+    openGmail: "Open Gmail",
     backHome: "Back to Home",
   },
   splash: {

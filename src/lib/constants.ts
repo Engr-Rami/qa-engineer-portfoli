@@ -5,7 +5,7 @@ export const SITE = {
   email: "eng.rami98@gmail.com",
   phone: "+20 100 689 7014",
   whatsapp: "201006897014",
-  linkedin: "https://linkedin.com/in/rami-al-dhaifani-0b830414",
+  linkedin: "https://www.linkedin.com/in/rami-al-dhaifani-0b830414",
   github: "https://github.com/Engr-Rami",
   location: "Cairo, Egypt",
   cvPath: "/Rami_Al-Dhaifani_CV.pdf",

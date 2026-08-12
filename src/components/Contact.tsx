@@ -37,6 +37,8 @@ export function Contact() {
   const [form, setForm] = useState<ContactFormData>(() =>
     emptyForm(defaultRequestType),
   );
+  const [gmailUrl, setGmailUrl] = useState("");
+  const [popupBlocked, setPopupBlocked] = useState(false);
 
   const requestLabel =
     content.contact.requestTypes.find((item) => item.value === form.requestType)
@@ -44,11 +46,12 @@ export function Contact() {
 
   function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setPopupBlocked(false);
     setStep("review");
   }
 
   function handleConfirmSend() {
-    openGmailCompose(
+    const result = openGmailCompose(
       buildContactEmailSubject(form.name, requestLabel),
       buildContactEmailBody({
         name: form.name,
@@ -58,11 +61,13 @@ export function Contact() {
         message: form.message,
       }),
     );
+    setGmailUrl(result.url);
+    setPopupBlocked(!result.opened);
     setStep("success");
-    setForm(emptyForm(defaultRequestType));
   }
 
   function handleEdit() {
+    setPopupBlocked(false);
     setStep("form");
   }
 
@@ -76,7 +81,7 @@ export function Contact() {
       alt
     >
       <div className="grid gap-8 lg:grid-cols-5">
-        <div className="premium-card-static p-8 lg:col-span-3">
+        <div className="premium-card-static p-6 sm:p-8 lg:col-span-3">
           {step === "form" ? (
             <form onSubmit={handleFormSubmit} className="space-y-5">
               <div>
@@ -255,8 +260,17 @@ export function Contact() {
                 {content.contact.sendSuccessTitle}
               </h3>
               <p className="mt-2 text-sm text-slate-600">
-                {content.contact.sendSuccess}
+                {popupBlocked
+                  ? content.contact.gmailBlocked
+                  : content.contact.sendSuccess}
               </p>
+              {popupBlocked && gmailUrl ? (
+                <div className="mt-6">
+                  <Button href={gmailUrl} external>
+                    {content.contact.openGmail}
+                  </Button>
+                </div>
+              ) : null}
             </div>
           ) : null}
         </div>
