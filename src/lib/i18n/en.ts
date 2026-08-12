@@ -21,11 +21,11 @@ export const en: SiteContent = {
     darkMode: "Dark mode",
   },
   hero: {
-    headline: "QA Engineering You Can Trust — From Test Plans to Production Confidence",
-    subheadline:
-      "Senior Software Quality Assurance Engineer | QA Lead | Test Manager",
+    badge: "Senior QA Engineer · QA Lead · Test Manager",
+    headlinePrimary: "QA Engineering",
+    headlineAccent: "You Can Trust",
     summary:
-      "Over 10 years delivering quality for government, banking, fintech, eCommerce, AI, SaaS, and enterprise platforms through structured testing, automation, and QA leadership.",
+      "Over 10 years delivering quality for government, banking, fintech, eCommerce, AI, SaaS, and enterprise platforms — through structured testing, automation, and QA leadership.",
     bookConsultation: "Book a Consultation",
     downloadCv: "Download CV",
     stats: [
@@ -34,6 +34,17 @@ export const en: SiteContent = {
       { value: "4+ Team Members", label: "Team Leadership" },
       { value: "4 Industries", label: "Banking, Government, AI & eCommerce" },
     ],
+    terminal: {
+      title: "qa-suite",
+      suites: [
+        { name: "login_flow.spec", status: "PASS" },
+        { name: "payment_gateway.spec", status: "PASS" },
+        { name: "api_regression.spec", status: "PASS" },
+        { name: "load_10k_users.spec", status: "PASS" },
+        { name: "security_scan.spec", status: "PASS" },
+      ],
+      footer: "5 suites · 100% passed · 0 defects shipped",
+    },
   },
   services: {
     title: "One-Time QA Packages",

@@ -189,6 +189,60 @@ body {
   box-shadow: 0 8px 24px rgb(6 182 212 / 0.1);
 }
 
+/* Hero — dark terminal aesthetic */
+.hero-section {
+  background: linear-gradient(180deg, #060b18 0%, #0a1122 50%, #0d1528 100%);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(34 211 238 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(34 211 238 / 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 80%);
+}
+
+.hero-status-dot {
+  box-shadow: 0 0 10px rgb(52 211 153 / 0.9);
+}
+
+.hero-headline-gradient {
+  background: linear-gradient(90deg, #22d3ee 0%, #a78bfa 55%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-terminal {
+  border-radius: 0.875rem;
+  border: 1px solid rgb(51 65 85 / 0.9);
+  background: rgb(15 23 42 / 0.85);
+  box-shadow:
+    0 24px 48px rgb(0 0 0 / 0.35),
+    0 0 0 1px rgb(34 211 238 / 0.06),
+    inset 0 1px 0 rgb(255 255 255 / 0.04);
+  backdrop-filter: blur(12px);
+}
+
+.hero-stat-card {
+  border-radius: 1rem;
+  border: 1px solid rgb(51 65 85 / 0.7);
+  background: rgb(15 23 42 / 0.55);
+  padding: 1.25rem;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.hero-stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(34 211 238 / 0.35);
+  box-shadow: 0 8px 24px rgb(6 182 212 / 0.12);
+}
+
 .timeline-line {
   background: linear-gradient(180deg, #06b6d4, #6366f1, #8b5cf6);
 }

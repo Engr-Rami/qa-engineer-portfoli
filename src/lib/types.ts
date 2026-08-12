@@ -68,12 +68,18 @@ export interface SiteContent {
     darkMode: string;
   };
   hero: {
-    headline: string;
-    subheadline: string;
+    badge: string;
+    headlinePrimary: string;
+    headlineAccent: string;
     summary: string;
     bookConsultation: string;
     downloadCv: string;
     stats: StatItem[];
+    terminal: {
+      title: string;
+      suites: { name: string; status: string }[];
+      footer: string;
+    };
   };
   services: {
     title: string;

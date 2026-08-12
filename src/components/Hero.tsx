@@ -25,29 +25,37 @@ const icons = [
 
 export function Hero() {
   const { content } = useLanguage();
+  const { terminal } = content.hero;
 
   return (
-    <section className="relative overflow-hidden bg-white pb-12 pt-16 mesh-bg dark:bg-slate-900 md:pb-16 md:pt-24">
+    <section className="hero-section relative overflow-hidden pb-16 pt-20 md:pb-24 md:pt-28">
+      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,_rgb(6_182_212_/_0.12)_0,_transparent_50%)]"
+        className="pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-violet-600/20 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -left-32 top-20 -z-10 h-64 w-64 rounded-full bg-violet-500/10 blur-3xl"
+        className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl"
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] gradient-text">
-            {content.hero.subheadline}
-          </p>
-          <h1 className="font-display text-4xl font-bold leading-[1.15] tracking-tight text-slate-900 md:text-5xl lg:text-6xl">
-            {content.hero.headline}
+          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-cyan-500/25 bg-slate-900/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300 backdrop-blur-sm">
+            <span className="hero-status-dot h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+            {content.hero.badge}
+          </div>
+
+          <h1 className="font-display text-4xl font-bold leading-[1.12] tracking-tight md:text-5xl lg:text-6xl">
+            <span className="text-white">{content.hero.headlinePrimary}</span>
+            <br />
+            <span className="hero-headline-gradient">{content.hero.headlineAccent}</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
+
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-400 md:text-lg">
             {content.hero.summary}
           </p>
+
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button href="/book">{content.hero.bookConsultation}</Button>
             <Button
@@ -55,19 +63,48 @@ export function Hero() {
               variant="outline"
               external
               download="Rami_Al-Dhaifani_CV.pdf"
+              className="border-slate-600 bg-transparent text-white hover:border-cyan-400/50 hover:bg-cyan-950/30 hover:text-cyan-200"
             >
               {content.hero.downloadCv}
             </Button>
           </div>
+
+          <div className="hero-terminal mx-auto mt-14 max-w-lg text-start">
+            <div className="flex items-center gap-2 border-b border-slate-700/80 px-4 py-3">
+              <span className="h-3 w-3 rounded-full bg-red-500/90" />
+              <span className="h-3 w-3 rounded-full bg-yellow-500/90" />
+              <span className="h-3 w-3 rounded-full bg-green-500/90" />
+              <span className="ms-2 font-mono text-xs text-slate-500">
+                {terminal.title}
+              </span>
+            </div>
+            <div className="space-y-2 px-4 py-4 font-mono text-sm">
+              {terminal.suites.map((suite) => (
+                <div
+                  key={suite.name}
+                  className="flex items-center justify-between gap-4 text-slate-300"
+                >
+                  <span>
+                    <span className="text-emerald-400">✓</span> {suite.name}
+                  </span>
+                  <span className="text-emerald-400">{suite.status}</span>
+                </div>
+              ))}
+            </div>
+            <div className="border-t border-slate-700/80 px-4 py-3 font-mono text-xs text-slate-500">
+              5 suites · <span className="text-emerald-400">100% passed</span> · 0 defects
+              shipped
+            </div>
+          </div>
         </div>
 
-        <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4">
           {content.hero.stats.map((stat) => (
-            <div key={stat.label} className="stat-card">
-              <p className="font-display text-xl font-semibold tracking-tight gradient-text md:text-2xl">
+            <div key={stat.label} className="hero-stat-card">
+              <p className="font-display text-xl font-semibold tracking-tight text-cyan-300 md:text-2xl">
                 {stat.value}
               </p>
-              <p className="mt-2 text-sm text-slate-600">{stat.label}</p>
+              <p className="mt-2 text-sm text-slate-400">{stat.label}</p>
             </div>
           ))}
         </div>
