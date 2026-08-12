@@ -1,0 +1,182 @@
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface ServicePackage {
+  id: string;
+  title: string;
+  description: string;
+  price: string;
+  timeframe: string;
+  features: string[];
+}
+
+export interface RetainerPackage {
+  id: string;
+  title: string;
+  price: string;
+  period: string;
+  description: string;
+  features: string[];
+  highlighted?: boolean;
+}
+
+export interface HireOption {
+  id: string;
+  title: string;
+  description: string;
+  price: string;
+  locations: string[];
+}
+
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  location: string;
+  period: string;
+  highlights: string[];
+}
+
+export interface ProjectItem {
+  title: string;
+  description: string;
+  industry: string;
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  period: string;
+}
+
+export interface StatItem {
+  value: string;
+  label: string;
+}
+
+export interface SiteContent {
+  meta: {
+    title: string;
+    description: string;
+  };
+  nav: NavItem[];
+  header: {
+    logo: string;
+    bookCall: string;
+    lightMode: string;
+    darkMode: string;
+  };
+  hero: {
+    headline: string;
+    subheadline: string;
+    summary: string;
+    bookConsultation: string;
+    downloadCv: string;
+    stats: StatItem[];
+  };
+  services: {
+    title: string;
+    subtitle: string;
+    bookNow: string;
+    packages: ServicePackage[];
+  };
+  retainer: {
+    title: string;
+    subtitle: string;
+    subscribe: string;
+    bestValue: string;
+    packages: RetainerPackage[];
+  };
+  hireMe: {
+    title: string;
+    subtitle: string;
+    contactForHiring: string;
+    options: HireOption[];
+  };
+  howItWorks: {
+    title: string;
+    subtitle: string;
+    steps: { title: string; description: string }[];
+  };
+  about: {
+    title: string;
+    subtitle: string;
+    summary: string;
+    experienceTitle: string;
+    experience: ExperienceItem[];
+  };
+  skills: {
+    title: string;
+    subtitle: string;
+    competenciesTitle: string;
+    toolsTitle: string;
+    competencies: string[];
+    tools: string[];
+  };
+  projects: {
+    title: string;
+    subtitle: string;
+    items: ProjectItem[];
+  };
+  education: {
+    title: string;
+    subtitle: string;
+    certificationsTitle: string;
+    degrees: EducationItem[];
+    certifications: string[];
+  };
+  contact: {
+    title: string;
+    subtitle: string;
+    name: string;
+    phone: string;
+    company: string;
+    requestType: string;
+    requestTypes: { value: string; label: string }[];
+    message: string;
+    submit: string;
+    reviewTitle: string;
+    reviewSubtitle: string;
+    confirmSend: string;
+    edit: string;
+    sendSuccess: string;
+    sendSuccessTitle: string;
+    whatsapp: string;
+    directContact: string;
+    location: string;
+    locationNote: string;
+    linkedin: string;
+    github: string;
+  };
+  footer: {
+    tagline: string;
+    copyright: string;
+  };
+  booking: {
+    title: string;
+    subtitle: string;
+    selectedPackage: string;
+    generalInquiry: string;
+    fullName: string;
+    phone: string;
+    email: string;
+    requirements: string;
+    requirementsHint: string;
+    workMethodology: string;
+    workMethodologyHint: string;
+    submit: string;
+    reviewTitle: string;
+    reviewSubtitle: string;
+    confirmSend: string;
+    edit: string;
+    successTitle: string;
+    successMessage: string;
+    backHome: string;
+  };
+  splash: {
+    welcome: string;
+    status: string;
+    words: string[];
+  };
+}
