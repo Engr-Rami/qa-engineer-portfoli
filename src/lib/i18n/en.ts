@@ -2,8 +2,7 @@ import type { SiteContent } from "../types";
 
 export const en: SiteContent = {
   meta: {
-    title:
-      "Rami Al-Dhaifani | Senior Software Quality Assurance Engineer | QA Lead | Test Manager",
+    title: "Rami Al-Dhaifani | Senior QA Engineer | QA Lead | Test Manager",
     description:
       "Rami Al-Dhaifani is a QA & SQA Engineer specializing in software testing, test automation, API testing, AI testing, Selenium, Playwright, and quality assurance.",
   },
@@ -470,8 +469,7 @@ export const en: SiteContent = {
     github: "GitHub",
   },
   footer: {
-    tagline:
-      "Senior Software Quality Assurance Engineer | QA Lead | Test Manager",
+    tagline: "Senior QA Engineer · QA Lead · Test Manager",
     copyright: "© 2026 Rami Al-Dhaifani. All rights reserved.",
   },
   booking: {

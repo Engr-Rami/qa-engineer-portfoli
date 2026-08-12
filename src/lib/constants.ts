@@ -1,7 +1,8 @@
 export const SITE = {
   name: "Rami Al-Dhaifani",
   initials: "RA",
-  title: "Senior Software Quality Assurance Engineer | QA Lead | Test Manager",
+  roleLabel: "Senior QA Engineer · QA Lead · Test Manager",
+  title: "Senior QA Engineer · QA Lead · Test Manager",
   email: "eng.rami98@gmail.com",
   phone: "+20 100 689 7014",
   whatsapp: "201006897014",
