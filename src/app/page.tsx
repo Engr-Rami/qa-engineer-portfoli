@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { Achievements } from "@/components/Achievements";
 import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { Education } from "@/components/Education";
@@ -34,6 +35,7 @@ export default function HomePage() {
         <About />
         <Skills />
         <Projects />
+        <Achievements />
         <Education />
         <Contact />
       </main>

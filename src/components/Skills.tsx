@@ -8,7 +8,7 @@ export function Skills() {
 
   return (
     <Section title={content.skills.title} subtitle={content.skills.subtitle}>
-      <div className="grid gap-8 md:grid-cols-2">
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         <div className="premium-card-static p-8">
           <h3 className="font-display mb-4 text-lg font-semibold text-slate-900">
             {content.skills.competenciesTitle}
@@ -38,6 +38,22 @@ export function Skills() {
               </span>
             ))}
           </div>
+        </div>
+        <div className="premium-card-static p-8 md:col-span-2 lg:col-span-1">
+          <h3 className="font-display mb-4 text-lg font-semibold text-slate-900">
+            {content.skills.languagesTitle}
+          </h3>
+          <ul className="space-y-3">
+            {content.skills.languages.map((language) => (
+              <li
+                key={language}
+                className="flex items-start gap-3 text-sm text-slate-600"
+              >
+                <span className="mt-0.5 shrink-0 text-cyan-500">✔</span>
+                <span>{language}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </Section>

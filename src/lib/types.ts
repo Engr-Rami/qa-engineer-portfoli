@@ -40,8 +40,8 @@ export interface ExperienceItem {
 
 export interface ProjectItem {
   title: string;
-  description: string;
-  industry: string;
+  description?: string;
+  industry?: string;
 }
 
 export interface EducationItem {
@@ -102,7 +102,7 @@ export interface SiteContent {
   about: {
     title: string;
     subtitle: string;
-    summary: string;
+    summary: string[];
     experienceTitle: string;
     experience: ExperienceItem[];
   };
@@ -111,13 +111,20 @@ export interface SiteContent {
     subtitle: string;
     competenciesTitle: string;
     toolsTitle: string;
+    languagesTitle: string;
     competencies: string[];
     tools: string[];
+    languages: string[];
   };
   projects: {
     title: string;
     subtitle: string;
     items: ProjectItem[];
+  };
+  achievements: {
+    title: string;
+    subtitle: string;
+    items: string[];
   };
   education: {
     title: string;
