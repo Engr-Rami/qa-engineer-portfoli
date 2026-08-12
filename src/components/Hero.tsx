@@ -64,7 +64,7 @@ export function Hero() {
         <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4">
           {content.hero.stats.map((stat) => (
             <div key={stat.label} className="stat-card">
-              <p className="font-display text-3xl font-bold gradient-text">
+              <p className="font-display text-xl font-semibold tracking-tight gradient-text md:text-2xl">
                 {stat.value}
               </p>
               <p className="mt-2 text-sm text-slate-600">{stat.label}</p>
