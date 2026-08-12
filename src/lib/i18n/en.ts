@@ -29,10 +29,10 @@ export const en: SiteContent = {
     bookConsultation: "Book a Consultation",
     downloadCv: "Download CV",
     stats: [
-      { value: "10+", label: "Years of QA experience" },
-      { value: "10+", label: "Major platforms & projects" },
-      { value: "10+", label: "Team members led" },
-      { value: "4", label: "Industries: Banking, Government, AI, eCommerce" },
+      { value: "10+ Years", label: "QA & Testing Experience" },
+      { value: "10+ Projects", label: "Major Platforms & Products" },
+      { value: "4+ Team Members", label: "Team Leadership" },
+      { value: "4 Industries", label: "Banking, Government, AI & eCommerce" },
     ],
   },
   services: {
