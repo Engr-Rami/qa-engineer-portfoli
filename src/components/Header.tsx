@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { SITE } from "@/lib/constants";
 
 export function Header() {
-  const { content, toggleTheme } = useLanguage();
+  const { content, theme, toggleTheme } = useLanguage();
   const [open, setOpen] = useState(false);
 
   return (
@@ -19,7 +19,7 @@ export function Header() {
             {SITE.initials}
           </span>
           <span className="hidden text-sm font-semibold text-white sm:block">
-            {content.header.logo}
+            {SITE.name}
           </span>
         </Link>
 
@@ -40,7 +40,7 @@ export function Header() {
             type="button"
             onClick={toggleTheme}
             className="rounded-xl border border-slate-700 p-2.5 text-slate-300 transition-all duration-200 hover:border-cyan-500/40 hover:text-cyan-400 hover:shadow-sm"
-            aria-label={content.header.darkMode}
+            aria-label={theme === "dark" ? content.header.lightMode : content.header.darkMode}
           >
             <Sun className="hidden h-4 w-4 dark:block" aria-hidden="true" />
             <Moon className="h-4 w-4 dark:hidden" aria-hidden="true" />

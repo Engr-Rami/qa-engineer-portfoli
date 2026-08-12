@@ -43,7 +43,7 @@ export function Hero() {
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-cyan-500/25 bg-slate-900/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300 backdrop-blur-sm">
             <span className="hero-status-dot h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
-            {content.hero.badge}
+            {SITE.roleLabel}
           </div>
 
           <h1 className="font-display text-4xl font-bold leading-[1.12] tracking-tight md:text-5xl lg:text-6xl">
@@ -92,8 +92,16 @@ export function Hero() {
               ))}
             </div>
             <div className="border-t border-slate-700/80 px-4 py-3 font-mono text-xs text-slate-500">
-              5 suites · <span className="text-emerald-400">100% passed</span> · 0 defects
-              shipped
+              {terminal.footer.split("100% passed").map((part, index, arr) =>
+                index < arr.length - 1 ? (
+                  <span key={`footer-${index}`}>
+                    {part}
+                    <span className="text-emerald-400">100% passed</span>
+                  </span>
+                ) : (
+                  <span key={`footer-${index}`}>{part}</span>
+                ),
+              )}
             </div>
           </div>
         </div>

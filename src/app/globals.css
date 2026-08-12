@@ -170,25 +170,6 @@ body {
   width: 100%;
 }
 
-.stat-card {
-  border-radius: 1rem;
-  border: 1px solid rgb(226 232 240 / 0.9);
-  background: rgb(255 255 255 / 0.9);
-  padding: 1.25rem;
-  text-align: center;
-  box-shadow: 0 1px 3px rgb(15 23 42 / 0.04);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
-}
-
-.stat-card:hover {
-  transform: translateY(-2px);
-  border-color: rgb(6 182 212 / 0.3);
-  box-shadow: 0 8px 24px rgb(6 182 212 / 0.1);
-}
-
 /* Hero — dark terminal aesthetic */
 .hero-section {
   background: linear-gradient(180deg, #060b18 0%, #0a1122 50%, #0d1528 100%);
@@ -268,8 +249,7 @@ body {
 }
 
 .dark .premium-card,
-.dark .premium-card-static,
-.dark .stat-card {
+.dark .premium-card-static {
   background: rgb(30 41 59 / 0.75);
   border-color: rgb(51 65 85 / 0.9);
 }

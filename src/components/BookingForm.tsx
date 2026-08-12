@@ -192,7 +192,7 @@ export function BookingForm() {
       onSubmit={handleFormSubmit}
       className="premium-card-static mx-auto max-w-2xl space-y-6 p-6 sm:p-8"
     >
-      <input type="hidden" name="packageId" value={packageId ?? ""} />
+      <input type="hidden" name="packageId" value={packageId ?? ""} aria-hidden="true" />
 
       <div className="rounded-xl border border-cyan-500/20 bg-gradient-to-r from-cyan-500/10 to-violet-500/10 p-4">
         <label className="block">

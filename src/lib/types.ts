@@ -68,7 +68,6 @@ export interface SiteContent {
     darkMode: string;
   };
   hero: {
-    badge: string;
     headlinePrimary: string;
     headlineAccent: string;
     summary: string;
@@ -165,7 +164,6 @@ export interface SiteContent {
     github: string;
   };
   footer: {
-    tagline: string;
     copyright: string;
   };
   booking: {

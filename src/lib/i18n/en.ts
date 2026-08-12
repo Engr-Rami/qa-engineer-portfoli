@@ -20,7 +20,6 @@ export const en: SiteContent = {
     darkMode: "Dark mode",
   },
   hero: {
-    badge: "Senior QA Engineer · QA Lead · Test Manager",
     headlinePrimary: "QA Engineering",
     headlineAccent: "You Can Trust",
     summary:
@@ -469,7 +468,6 @@ export const en: SiteContent = {
     github: "GitHub",
   },
   footer: {
-    tagline: "Senior QA Engineer · QA Lead · Test Manager",
     copyright: "© 2026 Rami Al-Dhaifani. All rights reserved.",
   },
   booking: {

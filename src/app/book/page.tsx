@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BookingPageContent } from "@/components/BookingForm";
+import { SITE } from "@/lib/constants";
 import { en } from "@/lib/i18n/en";
 
 export const metadata: Metadata = {
-  title: "Book a Service | Rami Al-Dhaifani",
+  title: "Book a Service",
   description: en.booking.subtitle,
+  alternates: {
+    canonical: `${SITE.url}/book`,
+  },
 };
 
 function BookingFallback() {

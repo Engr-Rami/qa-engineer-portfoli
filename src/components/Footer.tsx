@@ -21,7 +21,7 @@ export function Footer() {
           >
             {SITE.name}
           </Link>
-          <p className="mt-1.5 text-sm text-slate-600">{content.footer.tagline}</p>
+          <p className="mt-1.5 text-sm text-slate-600">{SITE.roleLabel}</p>
         </div>
         <p className="text-sm text-slate-500">{content.footer.copyright}</p>
       </div>
