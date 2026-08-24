@@ -4,7 +4,12 @@ import { CheckCircle2, ExternalLink, Mail, MessageCircle } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { Button } from "@/components/ui/Button";
+import {
+  formatPhoneForReview,
+  PhoneFields,
+} from "@/components/ui/PhoneFields";
 import { Section } from "@/components/ui/Section";
+import { DEFAULT_COUNTRY_CODE, getCountryLabel } from "@/lib/countries";
 import { SITE } from "@/lib/constants";
 import {
   buildContactEmailBody,
@@ -16,6 +21,7 @@ type Step = "form" | "review" | "success";
 
 type ContactFormData = {
   name: string;
+  country: string;
   phone: string;
   company: string;
   requestType: string;
@@ -24,6 +30,7 @@ type ContactFormData = {
 
 const emptyForm = (defaultRequestType: string): ContactFormData => ({
   name: "",
+  country: DEFAULT_COUNTRY_CODE,
   phone: "",
   company: "",
   requestType: defaultRequestType,
@@ -55,6 +62,7 @@ export function Contact() {
       buildContactEmailSubject(form.name, requestLabel),
       buildContactEmailBody({
         name: form.name,
+        country: form.country,
         phone: form.phone,
         company: form.company,
         requestLabel,
@@ -102,24 +110,18 @@ export function Contact() {
                   className="form-input"
                 />
               </div>
-              <div>
-                <label
-                  htmlFor="phone"
-                  className="mb-2 block text-sm font-medium text-slate-700"
-                >
-                  {content.contact.phone}
-                </label>
-                <input
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  value={form.phone}
-                  onChange={(e) =>
-                    setForm((prev) => ({ ...prev, phone: e.target.value }))
-                  }
-                  className="form-input"
-                />
-              </div>
+              <PhoneFields
+                countryLabel={content.contact.country}
+                phoneLabel={content.contact.phone}
+                countryCode={form.country}
+                phone={form.phone}
+                onCountryChange={(country) =>
+                  setForm((prev) => ({ ...prev, country }))
+                }
+                onPhoneChange={(phone) =>
+                  setForm((prev) => ({ ...prev, phone }))
+                }
+              />
               <div>
                 <label
                   htmlFor="company"
@@ -212,10 +214,20 @@ export function Contact() {
                 </div>
                 <div className="px-4 py-3">
                   <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                    {content.contact.country}
+                  </dt>
+                  <dd className="mt-1 text-sm text-slate-900">
+                    {getCountryLabel(form.country)}
+                  </dd>
+                </div>
+                <div className="px-4 py-3">
+                  <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
                     {content.contact.phone}
                   </dt>
                   <dd className="mt-1 text-sm text-slate-900">
-                    {form.phone || "—"}
+                    {form.phone.trim()
+                      ? formatPhoneForReview(form.country, form.phone)
+                      : "—"}
                   </dd>
                 </div>
                 <div className="px-4 py-3">

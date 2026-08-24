@@ -142,6 +142,7 @@ export interface SiteContent {
     title: string;
     subtitle: string;
     name: string;
+    country: string;
     phone: string;
     company: string;
     requestType: string;
@@ -172,6 +173,7 @@ export interface SiteContent {
     selectedPackage: string;
     generalInquiry: string;
     fullName: string;
+    country: string;
     phone: string;
     email: string;
     requirements: string;

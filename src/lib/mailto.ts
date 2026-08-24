@@ -1,4 +1,5 @@
 import { SITE } from "@/lib/constants";
+import { formatPhoneNumber, getCountryLabel } from "@/lib/countries";
 
 const DIVIDER = "------------------------------------------------------------";
 
@@ -70,11 +71,14 @@ export function buildBookingEmailSubject(fullName: string, packageName: string) 
 
 export function buildContactEmailBody(data: {
   name: string;
+  country: string;
   phone: string;
   company: string;
   requestLabel: string;
   message: string;
 }) {
+  const formattedPhone = formatPhoneNumber(data.country, data.phone);
+
   const body = [
     `Hello ${SITE.name.split(" ")[0]},`,
     "",
@@ -85,7 +89,8 @@ export function buildContactEmailBody(data: {
     DIVIDER,
     "",
     formatField("Full Name:", data.name),
-    formatField("Phone:", data.phone.trim() || "Not provided"),
+    formatField("Country:", getCountryLabel(data.country)),
+    formatField("Phone:", formattedPhone),
     formatField("Company:", data.company || "Not provided"),
     formatField("Request Type:", data.requestLabel),
     "",
@@ -100,17 +105,20 @@ export function buildContactEmailBody(data: {
     "Submitted via portfolio website contact form.",
   ].join("\n");
 
-  return appendSenderFooter(body, data.name, data.phone);
+  return appendSenderFooter(body, data.name, formattedPhone);
 }
 
 export function buildBookingEmailBody(data: {
   packageName: string;
   fullName: string;
+  country: string;
   phone: string;
   email: string;
   requirements: string;
   workMethodology: string;
 }) {
+  const formattedPhone = formatPhoneNumber(data.country, data.phone);
+
   const body = [
     `Hello ${SITE.name.split(" ")[0]},`,
     "",
@@ -122,7 +130,8 @@ export function buildBookingEmailBody(data: {
     "",
     formatField("Package:", data.packageName),
     formatField("Full Name:", data.fullName),
-    formatField("Phone:", data.phone),
+    formatField("Country:", getCountryLabel(data.country)),
+    formatField("Phone:", formattedPhone),
     formatField("Email:", data.email),
     "",
     DIVIDER,
@@ -142,5 +151,5 @@ export function buildBookingEmailBody(data: {
     "Submitted via portfolio website booking form.",
   ].join("\n");
 
-  return appendSenderFooter(body, data.fullName, data.phone);
+  return appendSenderFooter(body, data.fullName, formattedPhone);
 }

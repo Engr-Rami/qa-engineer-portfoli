@@ -437,6 +437,7 @@ export const en: SiteContent = {
     subtitle:
       "Tell me about your product, hiring need, or the QA support you're looking for.",
     name: "Full name",
+    country: "Country",
     phone: "Phone number",
     company: "Company",
     requestType: "Request type",
@@ -463,7 +464,7 @@ export const en: SiteContent = {
     directContact: "Direct contact",
     location: "Location",
     locationNote:
-      "Available for remote, hybrid, and on-site engagements in Riyadh and Cairo.",
+      "Available for remote, hybrid, and on-site engagements in Saudi Arabia, Egypt, United Arab Emirates, Canada, United States of America & Worldwide.",
     linkedin: "LinkedIn",
     github: "GitHub",
   },
@@ -477,6 +478,7 @@ export const en: SiteContent = {
     selectedPackage: "Selected Package / Plan",
     generalInquiry: "General inquiry",
     fullName: "Full Name",
+    country: "Country",
     phone: "Phone Number",
     email: "Email",
     requirements: "Requirements",

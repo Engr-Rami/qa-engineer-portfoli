@@ -9,6 +9,11 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Button } from "@/components/ui/Button";
 import {
+  formatPhoneForReview,
+  PhoneFields,
+} from "@/components/ui/PhoneFields";
+import { DEFAULT_COUNTRY_CODE, getCountryLabel } from "@/lib/countries";
+import {
   buildBookingEmailBody,
   buildBookingEmailSubject,
   openGmailCompose,
@@ -19,6 +24,7 @@ type Step = "form" | "review" | "success";
 
 type BookingFormData = {
   fullName: string;
+  country: string;
   phone: string;
   email: string;
   requirements: string;
@@ -27,6 +33,7 @@ type BookingFormData = {
 
 const emptyForm = (): BookingFormData => ({
   fullName: "",
+  country: DEFAULT_COUNTRY_CODE,
   phone: "",
   email: "",
   requirements: "",
@@ -64,6 +71,7 @@ export function BookingForm() {
       buildBookingEmailBody({
         packageName: displayPackageName,
         fullName: form.fullName,
+        country: form.country,
         phone: form.phone,
         email: form.email,
         requirements: form.requirements,
@@ -139,9 +147,19 @@ export function BookingForm() {
           </div>
           <div className="px-4 py-3">
             <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
+              {content.booking.country}
+            </dt>
+            <dd className="mt-1 text-sm text-slate-900">
+              {getCountryLabel(form.country)}
+            </dd>
+          </div>
+          <div className="px-4 py-3">
+            <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
               {content.booking.phone}
             </dt>
-            <dd className="mt-1 text-sm text-slate-900">{form.phone}</dd>
+            <dd className="mt-1 text-sm text-slate-900">
+              {formatPhoneForReview(form.country, form.phone)}
+            </dd>
           </div>
           <div className="px-4 py-3">
             <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
@@ -227,22 +245,23 @@ export function BookingForm() {
           />
         </label>
 
-        <label className="block">
-          <span className="mb-2 block text-sm font-medium text-slate-700">
-            {content.booking.phone}
-          </span>
-          <input
-            type="tel"
-            required
-            value={form.phone}
-            onChange={(e) =>
-              setForm((prev) => ({ ...prev, phone: e.target.value }))
+        <div className="sm:col-span-2">
+          <PhoneFields
+            countryLabel={content.booking.country}
+            phoneLabel={content.booking.phone}
+            countryCode={form.country}
+            phone={form.phone}
+            onCountryChange={(country) =>
+              setForm((prev) => ({ ...prev, country }))
             }
-            className="form-input"
+            onPhoneChange={(phone) =>
+              setForm((prev) => ({ ...prev, phone }))
+            }
+            phoneRequired
           />
-        </label>
+        </div>
 
-        <label className="block">
+        <label className="block sm:col-span-2">
           <span className="mb-2 block text-sm font-medium text-slate-700">
             {content.booking.email}
           </span>
